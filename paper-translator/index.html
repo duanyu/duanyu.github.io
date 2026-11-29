@@ -462,6 +462,7 @@
     <div class="filter-tabs" id="filterTabs">
         <button class="filter-tab active" data-filter="all" onclick="setFilter('all')">📚 全部论文</button>
         <button class="filter-tab" data-filter="acl-2026-award" onclick="setFilter('acl-2026-award')">🏆 ACL 2026 Award</button>
+        <button class="filter-tab" data-filter="colm-2026-award" onclick="setFilter('colm-2026-award')">🏆 COLM 2026 Award</button>
         <button class="filter-tab" data-filter="chinese-open-llm" onclick="setFilter('chinese-open-llm')">🇨🇳 中国开源大模型</button>
     </div>
 
@@ -567,6 +568,31 @@
             title: "Not All Rollouts are Useful: Down-Sampling Rollouts in LLM Reinforcement Learning",
             title_zh: "并非所有采样都有效：LLM强化学习中的下采样策略",
             category: "general"
+        },
+
+        // =============================================================
+        //  COLM 2026 Award — Outstanding Papers
+        // =============================================================
+        {
+            filename: "colm-2026-award/Message Passing Enables Efficient Reasoning.pdf",
+            title: "Message Passing Enables Efficient Reasoning",
+            title_zh: "消息传递实现高效推理",
+            category: "colm-2026-award",
+            subcategory: "Outstanding"
+        },
+        {
+            filename: "colm-2026-award/What Do Language Models Learn and When - The Implicit Curriculum Hypothesis.pdf",
+            title: "What Do Language Models Learn and When? The Implicit Curriculum Hypothesis",
+            title_zh: "语言模型学到了什么、何时学到：隐式课程假设",
+            category: "colm-2026-award",
+            subcategory: "Outstanding"
+        },
+        {
+            filename: "colm-2026-award/How Can We Synthesize High-Quality Pretraining Data - A Systematic Study of Prompt Design, Generator Model, and Source Data.pdf",
+            title: "How Can We Synthesize High-Quality Pretraining Data? A Systematic Study of Prompt Design, Generator Model, and Source Data",
+            title_zh: "如何合成高质量预训练数据：提示设计、生成模型与源数据的系统研究",
+            category: "colm-2026-award",
+            subcategory: "Outstanding"
         },
 
         // =============================================================
@@ -814,7 +840,7 @@
     // =============================================================
     //  当前筛选状态
     // =============================================================
-    let currentFilter = "all";  // "all" | "acl-2026-award" | "chinese-open-llm"
+    let currentFilter = "all";  // "all" | "acl-2026-award" | "colm-2026-award" | "chinese-open-llm"
 
     // =============================================================
     //  阅读方式判定
@@ -899,6 +925,9 @@
         if (currentFilter === "acl-2026-award") {
             document.title = "ACL 2026 Award 论文（中英对照翻译版）";
             h1.textContent = "🏆 ACL 2026 Award 论文";
+        } else if (currentFilter === "colm-2026-award") {
+            document.title = "COLM 2026 Award 论文（中英对照翻译版）";
+            h1.textContent = "🏆 COLM 2026 Award 论文";
         } else if (currentFilter === "chinese-open-llm") {
             document.title = "中国开源大模型 论文（中英对照翻译版）";
             h1.textContent = "🇨🇳 中国开源大模型 论文";
@@ -922,6 +951,8 @@
         // 更新统计文本
         if (currentFilter === "acl-2026-award") {
             document.getElementById("statsText").textContent = "ACL 2026 Award · 共 " + pool.length + " 篇论文";
+        } else if (currentFilter === "colm-2026-award") {
+            document.getElementById("statsText").textContent = "COLM 2026 Award · 共 " + pool.length + " 篇论文";
         } else if (currentFilter === "chinese-open-llm") {
             document.getElementById("statsText").textContent = "中国开源大模型 · 共 " + pool.length + " 篇论文";
         } else {
